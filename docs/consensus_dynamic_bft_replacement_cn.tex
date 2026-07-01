@@ -1,0 +1,126 @@
+% 鍙浛鎹㈣鏂囦腑鐨勨€滄敮鎸佸姩鎬侀厤缃殑鍏辫瘑绠楁硶鈥濆皬鑺傘€?% 鏈妭鍙弿杩板叡璇嗘墽琛岃繃绋嬶紝涓嶉噸澶嶉摼涓嬫暟鎹鐞嗐€佷笁閫氶亾浜ゆ槗姹犺矾鐢卞拰鍊欓€夊潡鏋勯€犮€?% 寤鸿渚濊禆瀹忓寘锛歛msmath, amssymb, bm, algorithm, algorithmic
+
+\subsection{鏀寔鍔ㄦ€侀厤缃殑棰嗗鑰呴┍鍔ㄥ瀷 BFT 鍏辫瘑}
+
+鍓嶆枃宸茬粡缁欏嚭浜嗛摼涓嬩氦鏄撴睜璺敱銆佹潯浠跺亸濂借绠椾互鍙婂己鍖栧涔犲姩鎬侀厤缃繃绋嬨€?鍦ㄦ鍩虹涓婏紝鏈妭鍙璁哄綋绛栫暐宸茬粡杈撳嚭
+$a_t=(ch_t,m_t,n_t)$锛屼笖鍊欓€夊潡 $B_t$ 宸茬粡鐢变富閫氶亾 $ch_t$ 鏋勯€犲畬鎴愬悗锛?绯荤粺濡備綍鍥寸粫璇ラ厤缃畬鎴愬叡璇嗘墽琛屼笌閾句笂璇佹嵁璁板綍銆備篃灏辨槸璇达紝$ch_t$ 鍐冲畾鏈疆鏈嶅姟鐨?涓婚€氶亾锛?n_t$ 鍐冲畾鍊欓€夊潡涓渶澶氬寘鍚殑浜ゆ槗鏁伴噺锛岃€屾湰鑺傞噸鐐硅璁?$m_t$ 濡備綍杩涗竴姝?鎺у埗鏈疆鍏辫瘑濮斿憳浼氳妯°€?
+鏈枃閲囩敤棰嗗鑰呴┍鍔ㄧ殑鍔ㄦ€?BFT 鎵ц鏈哄埗銆傝鏈哄埗骞朵笉鐩存帴淇敼 FISCO-BCOS 鐨?鍘熺敓鍏辫瘑鍗忚锛岃€屾槸鍦ㄥ簲鐢ㄥ眰鍥寸粫褰撳墠鍊欓€夊潡鏋勯€犲姩鎬佸鍛樹細锛屽畬鎴愬鍛樹細鎷涘嫙銆?鍑嗗鎶曠エ銆佹彁浜ゆ姇绁ㄥ拰 VRF 棰嗗鑰呰疆鎹紝骞跺皢鏈疆鎵ц璇佹嵁鍐欏叆 FISCO-BCOS 鍚堢害銆?鍥犳锛孎ISCO-BCOS 鍦ㄦ湰鏂囩郴缁熶腑鎵挎媴閾句笂鍙俊璁板綍涓?receipt 鍙嶉鐨勪綔鐢紝鑰屽姩鎬?BFT 灞傝礋璐ｄ綋鐜版湰鏂囨彁鍑虹殑鍔ㄦ€佸鍛樹細閰嶇疆鏈哄埗銆?
+璁剧 $t$ 杞殑鍊欓€夎妭鐐归泦鍚堜负 $\mathcal{N}$锛屼笂涓€杞骇鐢熺殑棰嗗鑰呬负
+$\ell_{t-1}$锛屾湰杞瓥鐣ヨ緭鍑虹殑濮斿憳浼氳妯′负 $m_t$銆傞瀵艰€呭悜鍊欓€夎妭鐐瑰箍鎾湰杞?鍏辫瘑璇锋眰
+\begin{equation}
+  \langle t,ch_t,m_t,n_t,H(B_t)\rangle .
+\end{equation}
+鑺傜偣鏀跺埌璇锋眰鍚庤繑鍥炲甫鏈夌鍚嶇殑鍝嶅簲銆傝鑺傜偣 $i$ 鐨勫搷搴斿欢杩熶负 $\delta_{i,t}$锛?鏃堕棿绐楀彛涓?$\Delta T$锛屽垯鏈夋晥鍝嶅簲闆嗗悎瀹氫箟涓?\begin{equation}
+  \mathcal{R}_t=
+  \left\{(i,\delta_{i,t})\,\middle|\,
+  i\in\mathcal{N},\ \delta_{i,t}\leq \Delta T,\ 
+  \operatorname{VerifyResp}(i,t,ch_t,H(B_t))=1
+  \right\}.
+\end{equation}
+鏈枃閲囩敤鍏堝埌鍏堝緱瑙勫垯褰㈡垚鏈疆鍔ㄦ€佸鍛樹細锛?\begin{equation}
+  \mathcal{M}_t=
+  \operatorname{First}_{m_t}\left(
+  \operatorname{Sort}_{\delta}(\mathcal{R}_t)
+  \right).
+\end{equation}
+鑻?$|\mathcal{M}_t|<m_t$锛屽垯璇存槑褰撳墠缃戠粶鏉′欢涓嬫棤娉曞舰鎴愭弧瓒虫湰杞厤缃姹傜殑
+濮斿憳浼氾紝鏈疆鎵ц琚爣璁颁负濮斿憳浼氫笉瓒冲苟杩斿洖澶辫触璇佹嵁銆傛湰鏂囦笉寮曞叆璺ㄨ疆娆″欢杩熷€欓€?琛ュ憳绛栫暐锛屼粠鑰岄伩鍏嶄笂涓€杞繜鍒拌妭鐐规敼鍙樻湰杞厤缃涔夈€?
+濮斿憳浼氬舰鎴愬悗锛岄瀵艰€呭洿缁曞€欓€夊潡 $B_t$ 鍙戣捣鍑嗗闃舵鍜屾彁浜ら樁娈垫姇绁ㄣ€傝涓ら樁娈?鏈夋晥鎶曠エ闆嗗悎鍒嗗埆涓?$\mathcal{V}_t^{\mathrm{pre}}$ 鍜?$\mathcal{V}_t^{\mathrm{com}}$銆備护
+\begin{equation}
+  q_t=\left\lfloor \frac{2|\mathcal{M}_t|}{3} \right\rfloor+1
+\end{equation}
+涓?BFT 瀹夊叏闃堝€硷紝鍒欏€欓€夊潡婊¤冻鎻愪氦鏉′欢褰撲笖浠呭綋
+\begin{equation}
+  |\mathcal{V}_t^{\mathrm{pre}}|\geq q_t,\qquad
+  |\mathcal{V}_t^{\mathrm{com}}|\geq q_t.
+\end{equation}
+鍦ㄥ疄楠屽疄鐜颁腑锛屼负浜嗘洿涓ユ牸鍦伴獙璇佸姩鎬佸鍛樹細纭疄鍙備笌浜嗘湰杞墽琛岋紝绯荤粺杩涗竴姝ヨ褰?瀹為檯杩斿洖鐨勫噯澶囩エ鏁般€佹彁浜ょエ鏁板拰绛惧悕鑺傜偣闆嗗悎锛屽苟灏嗗叾浣滀负閾句笂璇佹嵁鐨勪竴閮ㄥ垎銆?
+涓轰簡閬垮厤鍥哄畾棰嗗鑰呴暱鏈熸帶鍒跺嚭鍧楀拰璋冨害杩囩▼锛屾湰鏂囧紩鍏?VRF 棰嗗鑰呰疆鎹㈡満鍒躲€?浠や笂涓€杞殢鏈虹瀛愪负 $\mathrm{seed}_{t-1}$锛屾湰杞?VRF 杈撳叆涓?\begin{equation}
+  x_t=H\!\left(\mathrm{seed}_{t-1}\parallel t\parallel ch_t
+  \parallel H(B_t)\parallel H(\mathcal{M}_t)\right).
+\end{equation}
+濮斿憳浼氳妭鐐?$i\in\mathcal{M}_t$ 浣跨敤绉侀挜 $sk_i$ 鐢熸垚 VRF 杈撳嚭鍜岃瘉鏄庯細
+\begin{equation}
+  (y_{i,t},\pi_{i,t})=\operatorname{VRF.Prove}(sk_i,x_t).
+\end{equation}
+鍏朵粬鑺傜偣鍙娇鐢ㄥ搴斿叕閽?$pk_i$ 楠岃瘉鍏跺悎娉曟€э細
+\begin{equation}
+  \operatorname{VRF.Verify}(pk_i,x_t,y_{i,t},\pi_{i,t})=1.
+\end{equation}
+鏈夋晥 VRF 杈撳嚭闆嗗悎涓?\begin{equation}
+  \mathcal{Y}_t=
+  \left\{(i,y_{i,t})\,\middle|\,
+  i\in\mathcal{M}_t,\ 
+  \operatorname{VRF.Verify}(pk_i,x_t,y_{i,t},\pi_{i,t})=1
+  \right\}.
+\end{equation}
+涓嬩竴杞瀵艰€呯敱鏈€灏?VRF 杈撳嚭纭畾锛?\begin{equation}
+  \ell_t=\arg\min_{(i,y_{i,t})\in\mathcal{Y}_t} y_{i,t}.
+\end{equation}
+鍚屾椂鏇存柊闅忔満绉嶅瓙
+\begin{equation}
+  \mathrm{seed}_t=H\!\left(\ell_t\parallel t\parallel ch_t
+  \parallel H(B_t)\parallel H(\mathcal{Y}_t)\right),
+\end{equation}
+鐢ㄤ簬涓嬩竴杞瀵艰€呴€変妇銆傝鏈哄埗浣垮姩鎬佸鍛樹細涓庨瀵艰€呰疆鎹㈢粦瀹氬湪鍚屼竴鎵ц闂幆涓紝
+闄嶄綆鍥哄畾棰嗗鑰呮搷绾佃皟搴︾粨鏋滄垨闀挎湡鍨勬柇鍑哄潡鏉冪殑椋庨櫓銆?
+鏈€鍚庯紝绯荤粺灏嗘湰杞墽琛岃瘉鎹仛鍚堜负璇佷功
+\begin{equation}
+  \operatorname{Cert}_t=
+  H\!\left(H(B_t)\parallel H(\mathcal{M}_t)\parallel
+  H(\mathcal{V}_t^{\mathrm{pre}})\parallel
+  H(\mathcal{V}_t^{\mathrm{com}})\parallel
+  H(\mathcal{Y}_t)\parallel \ell_t\right).
+\end{equation}
+鍏朵腑 $H(\mathcal{M}_t)$ 琛ㄧず濮斿憳浼氭牴锛?H(\mathcal{V}_t^{\mathrm{pre}})$ 鍜?$H(\mathcal{V}_t^{\mathrm{com}})$ 鍒嗗埆琛ㄧず鍑嗗鎶曠エ鏍瑰拰鎻愪氦鎶曠エ鏍癸紝
+$H(\mathcal{Y}_t)$ 琛ㄧず VRF 杈撳嚭鏍广€備笂杩版憳瑕佽繛鍚?$ch_t,m_t,n_t$銆侀瀵艰€呯紪鍙枫€?鎶曠エ鏁伴噺鍜岃瘉涔﹀搱甯岃鍐欏叆 FISCO-BCOS 鍚堢害銆傞摼涓婅繑鍥炵殑 receipt銆佸尯鍧楅珮搴︺€?RPC 鐘舵€佸拰鎻愪氦缁撴灉鐢ㄤ簬楠岃瘉闃舵鐨勭湡瀹為摼闂幆缁熻銆?
+\begin{algorithm}[!h]
+\caption{Dynamic BFT Consensus with First-Arrival Committee Formation and VRF Leader Rotation}
+\label{alg:dynamic_bft_execution}
+\renewcommand{\algorithmicrequire}{\textbf{INPUT:}}
+\renewcommand{\algorithmicensure}{\textbf{OUTPUT:}}
+\begin{algorithmic}[1]
+\REQUIRE Round $t$; selected channel $ch_t$; committee size $m_t$; block size $n_t$;
+candidate block $B_t$; candidate nodes $\mathcal{N}$; previous leader $\ell_{t-1}$;
+seed $\mathrm{seed}_{t-1}$; time window $\Delta T$.
+\ENSURE Committee $\mathcal{M}_t$; next leader $\ell_t$; certificate $\operatorname{Cert}_t$.
+
+\STATE \textbf{// Phase 1: First-arrival committee formation}
+\STATE $\mathcal{R}_t\leftarrow\emptyset$, $\mathcal{M}_t\leftarrow\emptyset$
+\STATE $\ell_{t-1}$ broadcasts request $\langle t,ch_t,m_t,n_t,H(B_t)\rangle$ to nodes in $\mathcal{N}$
+\FOR{each valid response from node $i$ received within $\Delta T$}
+    \STATE Record response delay $\delta_{i,t}$
+    \STATE $\mathcal{R}_t\leftarrow\mathcal{R}_t\cup\{(i,\delta_{i,t})\}$
+\ENDFOR
+\STATE $\mathcal{M}_t\leftarrow \operatorname{First}_{m_t}(\operatorname{Sort}_{\delta}(\mathcal{R}_t))$
+\IF{$|\mathcal{M}_t|<m_t$}
+    \STATE Return failure evidence with committee-insufficient flag
+\ENDIF
+
+\STATE \textbf{// Phase 2: Prepare and commit voting}
+\STATE $\mathcal{V}_t^{\mathrm{pre}}\leftarrow \operatorname{PrepareVote}(\mathcal{M}_t,B_t)$
+\STATE $\mathcal{V}_t^{\mathrm{com}}\leftarrow \operatorname{CommitVote}(\mathcal{M}_t,B_t)$
+\STATE $q_t\leftarrow \lfloor 2|\mathcal{M}_t|/3\rfloor+1$
+\IF{$|\mathcal{V}_t^{\mathrm{pre}}|<q_t$ \OR $|\mathcal{V}_t^{\mathrm{com}}|<q_t$}
+    \STATE Return failure evidence with vote-insufficient flag
+\ENDIF
+
+\STATE \textbf{// Phase 3: VRF leader rotation}
+\STATE $x_t\leftarrow H(\mathrm{seed}_{t-1}\parallel t\parallel ch_t\parallel H(B_t)\parallel H(\mathcal{M}_t))$
+\STATE $\mathcal{Y}_t\leftarrow\emptyset$
+\FOR{each node $i\in\mathcal{M}_t$}
+    \STATE $(y_{i,t},\pi_{i,t})\leftarrow \operatorname{VRF.Prove}(sk_i,x_t)$
+    \IF{$\operatorname{VRF.Verify}(pk_i,x_t,y_{i,t},\pi_{i,t})=1$}
+        \STATE $\mathcal{Y}_t\leftarrow\mathcal{Y}_t\cup\{(i,y_{i,t})\}$
+    \ENDIF
+\ENDFOR
+\STATE $\ell_t\leftarrow \arg\min_{(i,y_{i,t})\in\mathcal{Y}_t} y_{i,t}$
+\STATE $\mathrm{seed}_t\leftarrow H(\ell_t\parallel t\parallel ch_t\parallel H(B_t)\parallel H(\mathcal{Y}_t))$
+
+\STATE \textbf{// Phase 4: Evidence anchoring on FISCO-BCOS}
+\STATE $\operatorname{Cert}_t\leftarrow H(H(B_t)\parallel H(\mathcal{M}_t)\parallel H(\mathcal{V}_t^{\mathrm{pre}})\parallel H(\mathcal{V}_t^{\mathrm{com}})\parallel H(\mathcal{Y}_t)\parallel \ell_t)$
+\STATE Submit $\langle ch_t,m_t,n_t,H(B_t),H(\mathcal{M}_t),|\mathcal{V}_t^{\mathrm{pre}}|,|\mathcal{V}_t^{\mathrm{com}}|,H(\mathcal{Y}_t),\ell_t,\operatorname{Cert}_t\rangle$ to FISCO-BCOS
+
+\RETURN $(\mathcal{M}_t,\ell_t,\operatorname{Cert}_t)$
+\end{algorithmic}
+\end{algorithm}
