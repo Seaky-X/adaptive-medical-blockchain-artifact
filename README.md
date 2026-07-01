@@ -32,8 +32,6 @@ reviewer starting the required FISCO-BCOS environment.
 - `contracts/`: Solidity contract used for recording round-level consensus evidence.
 - `baselines/`: standalone reproductions of external baseline styles used in the paper comparison.
 - `data/physionet2012/`: data files used by the provided scripts.
-- `figures/`: paper figures and plotting outputs.
-- `results/`: compact result summaries and representative final-test JSON files.
 - `configs/`: training configuration argument snapshots.
 - `docs/`: integration notes and consensus method description.
 
